@@ -115,3 +115,119 @@ If two-way binding is taking place at HTML element level such as in input box or
    <input [ngModel] ="myMsg" (ngModelChange) ="myMsg=$event"/> 
    <msg-app [(cdMsg)] ="msg"> </msg-app> 
 ```
+
+
+# Routing
+```javascript
+
+-- app.module.ts
+import { Routes, RouterModule} from '@angular/router';
+
+const appRoutes: Routes=[
+  {path: '', component: HomeComponent},
+  {path: 'users', component:UsersComponent, children:[
+    {path: ':id/:name', component:UserComponent}
+  ]},
+
+  {path:'servers', component: ServersComponent , children:[
+    {path:':id', component: ServerComponent },
+    {path:':id/edit', component: EditServerComponent }
+  ]},
+  {path:'not-found', component:PageNotFoundComponent},
+  {path:'**', redirectTo:'/not-found'}
+]; 
+
+@NgModule({
+  declarations: [
+    AppComponent, .....
+    PageNotFoundComponent
+  ],
+  imports: [
+    BrowserModule, .....
+    RouterModule.forRoot(appRoutes)
+  ],
+  providers: [ServersService],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+
+```
+
+### Router
+It is used to navigate from one component to another component. Its kind of dynamic navigate. To use Router in any component, follow the steps.
+```javascript
+import { Router } from '@angular/router'; 
+
+constructor(private router: Router) { 
+}
+
+this.router.navigate(['/update-book', id]); 
+```
+### ActivatedRoute and Params
+ActivatedRoute is an angular service that contains route specific information such as route parameters, global query params etc. Params is an angular router API that contains the parameter value. To get the parameter value from Params we need to pass key. To use ActivatedRoute and Params in our component, find the steps. 
+
+```javascript
+import { ActivatedRoute, Params } from '@angular/router';
+import {Subscription} from "rxjs/index"; 
+
+export class UserComponent implements OnInit , OnDestroy{
+  user: {id: number, name: string};
+
+  constructor(private route:ActivatedRoute, private paramsSubscription:Subscription) { }
+
+//Fetching from URL
+  ngOnInit() {
+      this.user= {
+        id: this.route.snapshot.params['id'],
+        name: this.route.snapshot.params['name']
+      };
+
+//updating with new values.
+    this.paramsSubscription=this.route.params.subscribe(
+      (params:Params)=>{
+        this.user.id=params['id'];
+        this.user.name=params['name'];
+      }
+    );
+  }
+  ngOnDestroy(){
+    this.paramsSubscription.unsubscribe();
+  }
+} 
+```
+
+### RouterLink and RouterLinkActive
+RouterLink is a directive that is used to bind a route with clickable HTML element. RouterLinkActive is a directive that is used to add or remove CSS classes. When the HTML element with RouterLink binding is clicked then the CSS classes bound with RouterLinkActive will be active. These directives are used are follows.
+```javascript
+<a routerLink="/manage-book" routerLinkActive="active-link">Manage Book</a>
+<a [routerLink]="['/view-detail', book.id]">View Detail</a> 
+<a [routerLink]="['/users', 10, 'Madhu']">Load Anna (10)</a>   Like this: url/10/Madhu
+
+<a [routerLink]="['/servers', server.id]" [queryParams]="{allowEdit:'1'}" [fragment]="loading"
+   href="#" class="list-group-item"  *ngFor="let server of servers"> {{ server.name }}</a>   
+Ex: url/servers/12?allowEdit=1#loading
+```
+
+### RouterOutlet
+RouterOutlet is a directive that is used as <router-outlet>. The role of <router-outlet> is to mark where the router displays a view. Find the code snippet.
+
+```javascript
+<nav [ngClass] = "'menu'">
+   <a routerLink="/home" routerLinkActive="active-link">Home</a> | 
+   <a routerLink="/add-book" routerLinkActive="active-link">Add Book</a> | 
+   <a routerLink="/manage-book" routerLinkActive="active-link">Manage Book</a>
+</nav>   
+<router-outlet></router-outlet>	
+```
+
+### Location
+Location is a service that is used to interact with browser URL for example navigating back and forward. Location has methods such as go(), forward() and back() etc. To use Location service, find the following points. 
+```javascript
+import { Location } from '@angular/common'; 
+
+constructor(private location: Location) { 
+}
+
+this.location.back(); 
+
+```
