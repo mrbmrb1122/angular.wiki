@@ -23,6 +23,7 @@ Directives have some extra special meaning in Angular. Like in Html we have name
 - b)	***ngIf**: conditions
 - c)	***ngFor**: Loop
 - d)	**routerLink **(is a directive) :  <a routerLink=”/todos”> Click Here</a> It is kind of Link/navigate to another page. 
+- e) **ngSubmit**: to submit the form
 
 ### 6.	Pipes:
 - a)	**Date**: to convert into date
