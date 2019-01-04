@@ -35,6 +35,14 @@ Directives have some extra special meaning in Angular. Like in Html we have name
 ### 8.	Dependency Injection
 In java we have dependency injection to create objects automatically. In Angular if we write in Constructor it will automatically inject the object whenever its required. 
 
+### 9. Forms:
+- **ngSubmit**: to submit the form
+- **ngForm**: to reference (template reference) the total form. <br/>
+      ``` <form (ngsubmit)="saveForm()" #todoForm="ngForm"> ```
+- **ngModel**: to reference the Form elements like text boxes, combo, dates and all elements. <br/>
+``` <input type="text" #description=ngModel requuired="required"> ``` so , if we want to show errors of this in UI. We need a reference of the element which is description.<br/>
+```Html <div class="error" *ngIf=todoForm.isDerty && description.isInvalid>``` Description is required filed.</div>
+
 
 
 ### Questions: 
