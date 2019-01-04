@@ -52,5 +52,8 @@ App component. If we keep it in App component, it will display in all the pages.
 **5)	Use of router link and disadvantage of h-ref. <br/>**
 If we user a- href, entire page will be refreshed. So we have to use router link. Especially for internal page navigations we will use router link, for external page navigations (out of the project) we will user href. 
 
+**6)	What's the use of @CrossOrigin annotation in springboot at the RestController<br/>**
+It allows/serving requests which are coming from the other domains. Lets say If angular application is running on localhost:4200 and Springboot runs on localhost:8080, if we made a call from angular to Springboot, springboot it doesn't allow/serve the request. So we have to use @CrossOrigin 
+
 
 
