@@ -46,7 +46,7 @@ In java we have dependency injection to create objects automatically. In Angular
 ### 10.	Asynchronous Communication  
 - a)	**Observable:**
 Whenever we call Http calls/services, it may take some time (3/5 secs) to execute/get back with the result so if we do it synchronously we would wait for few seconds... Meanwhile entire browser will hang. So that’s the reason why we should call all http call asynchronously. Observable is one of the best approach to call asynchronously. Browser it won’t wait till the response got. It will execute other statements. 
-- b)	**Promise: **
+- b) **Promise** :
 
 
 
