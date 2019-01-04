@@ -43,6 +43,11 @@ In java we have dependency injection to create objects automatically. In Angular
 ``` <input type="text" #description=ngModel requuired="required"> ``` so , if we want to show errors of this in UI. We need a reference of the element which is description.<br/>
 ```Html <div class="error" *ngIf=todoForm.isDerty && description.isInvalid>``` Description is required filed.</div>
 
+### 10.	Asynchronous Communication  
+- a)	**Observable:**
+Whenever we call Http calls/services, it may take some time (3/5 secs) to execute/get back with the result so if we do it synchronously we would wait for few seconds... Meanwhile entire browser will hang. So that’s the reason why we should call all http call asynchronously. Observable is one of the best approach to call asynchronously. Browser it won’t wait till the response got. It will execute other statements. 
+- b)	**Promise: **
+
 
 
 ### Questions: 
